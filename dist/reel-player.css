@@ -47,6 +47,13 @@
 @media(max-width:600px){.reel-launch-button{min-height:88px;padding:20px 16px;gap:12px;font-size:15px}.reel-launch-button>svg{width:26px;height:26px}#reelPlayer{width:96vw}.reel-launch-button .reel-launch-arrow{width:20px}}
 @media(prefers-reduced-motion:reduce){.reel-launch-button,.reel-launch-arrow{transition:none}.cinema-mosaic{display:none}}
 
+/* A contained tile reveal lets the video assemble without moving the shell. */
+.video-mosaic-reveal{position:absolute;inset:0;z-index:8;display:grid;grid-template-columns:repeat(14,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));pointer-events:none;overflow:hidden;background:#071018}
+.video-mosaic-reveal span{min-width:0;min-height:0;margin:.5px;background:var(--tile-color);box-shadow:inset 0 0 0 1px #9ce7ee0c;transform-origin:center;animation:video-mosaic-resolve .5s cubic-bezier(.2,.72,.22,1) var(--delay) both}
+@keyframes video-mosaic-resolve{0%{opacity:1;transform:scale(1.025)}42%{opacity:.96;transform:scale(.96)}100%{opacity:0;transform:scale(.72)}}
+@media(max-width:760px){.video-mosaic-reveal{grid-template-columns:repeat(10,minmax(0,1fr));grid-template-rows:repeat(7,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.video-mosaic-reveal{display:none}}
+
 /* Sparse random signal fragments keep the reveal lively without hundreds of filtered layers. */
 .cinema-mosaic{display:block;contain:strict}
 .cinema-mosaic span{position:absolute;left:var(--x);top:var(--y);width:var(--tile-width);height:var(--tile-height);background:var(--tile-color);box-shadow:none;animation:cinema-mosaic-resolve var(--tile-duration) steps(3,end) var(--delay) both;transform-origin:center}

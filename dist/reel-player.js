@@ -2,35 +2,30 @@
  const dialog=document.getElementById('reelPlayer'),video=document.getElementById('reelVideo');
  const playerTitle=document.getElementById('reelPlayerTitle');
  const defaultSource='video/showreel.mp4',defaultPoster='showreel-thumbnail.jpg';
- const shell=dialog.querySelector('.cinema-shell'),play=document.getElementById('reelPlay'),center=document.getElementById('reelCenterPlay');
+ const shell=dialog.querySelector('.cinema-shell'),screen=dialog.querySelector('.cinema-screen'),play=document.getElementById('reelPlay'),center=document.getElementById('reelCenterPlay');
  const seek=document.getElementById('reelSeek'),volume=document.getElementById('reelVolume'),mute=document.getElementById('reelMute');
  const time=document.getElementById('reelTime'),full=document.getElementById('reelFullscreen'),message=document.getElementById('reelMessage');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const canvas=document.createElement('canvas');canvas.width=32;canvas.height=18;
  const ctx=canvas.getContext('2d',{willReadFrequently:true});
- let glow=!reduced.matches,timer=null,revealTimer,revealLayer,preparedRevealLayer,revealAnimation,opening=false,menuFragments,openRevision=0;
+ let glow=!reduced.matches,timer=null,revealTimer,revealLayer,preparedRevealLayer,opening=false,menuFragments,openRevision=0;
  const wait=duration=>new Promise(resolve=>setTimeout(resolve,duration));
  function clearReveal(){
    clearTimeout(revealTimer);revealLayer?.remove();revealLayer=null;
    shell.classList.remove('cinema-glitch');
-   revealAnimation?.cancel();revealAnimation=null;
  }
  function makeRevealLayer(){
    const layer=document.createElement('div');
-   layer.className='mosaic-reveal cinema-mosaic';layer.setAttribute('aria-hidden','true');
+   layer.className='video-mosaic-reveal';layer.setAttribute('aria-hidden','true');
    const fragment=document.createDocumentFragment();
-   for(let i=0;i<110;i++){
+   const columns=14,rows=8;
+   for(let row=0;row<rows;row++)for(let column=0;column<columns;column++){
      const tile=document.createElement('span');
+     const nx=(column+.5)/columns-.5,ny=(row+.5)/rows-.5;
+     const distance=Math.hypot(nx,ny)/Math.SQRT1_2;
      const accent=Math.random();
-     tile.style.setProperty('--x',(Math.random()*98).toFixed(2)+'%');
-     tile.style.setProperty('--y',(Math.random()*96).toFixed(2)+'%');
-     tile.style.setProperty('--tile-width',(0.45+Math.random()*2.1).toFixed(2)+'%');
-     tile.style.setProperty('--tile-height',(0.7+Math.random()*4.2).toFixed(2)+'%');
-     tile.style.setProperty('--delay',Math.floor(Math.random()*210)+'ms');
-     tile.style.setProperty('--tile-duration',(170+Math.floor(Math.random()*210))+'ms');
-     tile.style.setProperty('--tile-scale',(0.35+Math.random()*.55).toFixed(2));
-     tile.style.setProperty('--tile-y',(0.25+Math.random()*.75).toFixed(2));
-     tile.style.setProperty('--tile-color',accent>.94?'#d92232':accent>.86?'#9fd2e7':accent>.68?'#cbd8e1':'#edf3f8');
+     tile.style.setProperty('--delay',Math.round(distance*150+Math.random()*32)+'ms');
+     tile.style.setProperty('--tile-color',accent>.965?'#48b8be':accent>.76?'#162b35':accent>.42?'#0d1d25':'#071018');
      fragment.append(tile);
    }
    layer.append(fragment);
@@ -45,14 +40,8 @@
    clearReveal();
    if(reduced.matches)return;
    revealLayer=preparedRevealLayer||makeRevealLayer();preparedRevealLayer=null;
-   shell.classList.add('cinema-glitch');shell.append(revealLayer);
-   if(shell.animate)revealAnimation=shell.animate([
-     {transform:'scale(.72)',opacity:.35},
-     {transform:'scale(1.035)',opacity:1,offset:.58},
-     {transform:'scale(.99)',opacity:1,offset:.78},
-     {transform:'scale(1)',opacity:1}
-   ],{duration:470,easing:'cubic-bezier(.16,1,.3,1)'});
-   revealTimer=setTimeout(clearReveal,650);
+   screen.append(revealLayer);
+   revealTimer=setTimeout(clearReveal,760);
  }
  function clearMenuTransition(){
    menuFragments?.remove();menuFragments=null;
@@ -176,7 +165,7 @@
    const contentShell=document.querySelector('.content-shell');
    contentShell?.classList.add('inline-player-opening','inline-player-active');
    window.ASTRALE_PLAY_SOUND?.('videoLoad');
-   shell.classList.add('cinema-ready');dialog.show();sync();
+   shell.classList.add('cinema-ready');dialog.show();reveal();sync();
    await wait(reduced.matches?0:340);
    if(revision!==openRevision)return;
    if(!dialog.open){opening=false;return}
