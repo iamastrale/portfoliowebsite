@@ -146,13 +146,13 @@ button{cursor:pointer}
 #experience .content-shell h2{font-size:clamp(30px,3vw,46px)}
 #experience .content-shell p{font-size:var(--ui-body);line-height:var(--ui-copy-leading)}
 
-#work .work-category{min-height:76px;padding:15px 14px}
+#work .work-category{min-height:84px;padding:17px 15px}
 #work .work-category-icon{width:30px;height:28px;flex-basis:30px}
 #work .work-category strong{font-size:12px;line-height:1.25}
 #work .work-category small{font-size:9px;line-height:1.25}
 #work .work-project-panel{padding:14px}
 #work .work-project-grid{gap:12px}
-#work .work-project-grid .project{min-height:112px;padding:18px}
+#work .work-project-grid .project{min-height:124px;padding:20px}
 #work .work-project-grid .project-info h3{font-size:var(--ui-card-title);line-height:1.25}
 #work .work-project-grid .project-info p{font-size:11px;line-height:1.5}
 #work .project-group-heading{min-height:44px;font-size:11px}
@@ -233,9 +233,9 @@ button{cursor:pointer}
  #experience>.game-nav a{min-height:48px;padding:12px 13px;font-size:13px}
  body.mode-multimedia #experience>.game-nav a:last-of-type{grid-column:auto}
  #experience>.content-shell{min-height:440px;padding:16px;border-radius:16px}
- #work .work-category{min-height:60px;padding:10px 8px}
+ #work .work-category{min-height:64px;padding:11px 9px}
  #work .work-category strong{font-size:10px}
- #work .work-project-grid .project{min-height:110px;padding:15px}
+ #work .work-project-grid .project{min-height:118px;padding:16px}
  #credits .credit{padding:18px 16px}
  #credits .credit p{font-size:13px}
  .media-discipline-switch{gap:6px;margin:10px 0 14px}
