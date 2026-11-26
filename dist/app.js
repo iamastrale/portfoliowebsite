@@ -2,7 +2,7 @@
 const $ = s => document.querySelector(s);
 const projects = [
  {title:'ASTRALE',detail:'Artist',meta:'',kind:'music',player:'music',album:'astrale',thumb:'social-preview.png'},
- {title:'Deadline Delivery',detail:'Original Soundtrack',meta:'Composer',kind:'music',player:'music',album:'deadline',thumb:'images/work/thumbnails/deadline-delivery.jpg'},
+ {title:'Deadline Delivery',detail:'Original Soundtrack',meta:'Composer',kind:'music',player:'music',album:'deadline',thumb:'images/work/thumbnails/deadline-delivery-soundtrack.jpg'},
  {title:'VALORANT',detail:'Music Producer · Sunset Map',meta:'',kind:'music',src:'video/work/valorant-sunset-map-music.mp4',preview:'video/work/valorant-sunset-map-music.mp4',thumb:'images/work/thumbnails/valorant.jpg'},
  {title:'CODE RED',detail:'Gameplay',meta:'Lead Sound Designer · Composer',kind:'sound',src:'video/work/code-red-gameplay.mov?v=gameplay-2026-10-20',preview:'video/work/code-red-gameplay.mov?v=gameplay-2026-10-20',thumb:'images/work/thumbnails/code-red.jpg'},
  {title:'CODE RED',detail:'Slot Machine Audio Implementation',meta:'Lead Sound Designer · Composer',kind:'sound',src:'video/work/code-red-slot-machine.mp4',preview:'video/work/code-red-slot-machine.mp4',thumb:'images/work/thumbnails/code-red.jpg'},
