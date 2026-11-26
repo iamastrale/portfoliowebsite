@@ -1,7 +1,8 @@
 'use strict';
 const $ = s => document.querySelector(s);
 const projects = [
- {title:'ASTRALE',detail:'Artist',meta:'',kind:'music',player:'music',thumb:'social-preview.png'},
+ {title:'ASTRALE',detail:'Artist',meta:'',kind:'music',player:'music',album:'astrale',thumb:'social-preview.png'},
+ {title:'Deadline Delivery',detail:'Original Soundtrack',meta:'Composer',kind:'music',player:'music',album:'deadline',thumb:'images/work/thumbnails/deadline-delivery.jpg'},
  {title:'VALORANT',detail:'Music Producer · Sunset Map',meta:'',kind:'music',src:'video/work/valorant-sunset-map-music.mp4',preview:'video/work/valorant-sunset-map-music.mp4',thumb:'images/work/thumbnails/valorant.jpg'},
  {title:'CODE RED',detail:'Gameplay',meta:'Lead Sound Designer · Composer',kind:'sound',src:'video/work/code-red-gameplay.mov?v=gameplay-2026-10-20',preview:'video/work/code-red-gameplay.mov?v=gameplay-2026-10-20',thumb:'images/work/thumbnails/code-red.jpg'},
  {title:'CODE RED',detail:'Slot Machine Audio Implementation',meta:'Lead Sound Designer · Composer',kind:'sound',src:'video/work/code-red-slot-machine.mp4',preview:'video/work/code-red-slot-machine.mp4',thumb:'images/work/thumbnails/code-red.jpg'},
@@ -38,7 +39,7 @@ function makeProject(p){
  const thumbnail=p.preview?`<video class="project-thumbnail project-preview-video" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"${p.thumb?` poster="${p.thumb}"`:''}><source src="${p.preview}"></video>`:p.thumb?`<img class="project-thumbnail" src="${p.thumb}" alt="" loading="lazy" decoding="async" aria-hidden="true">`:'';
  const meta=p.meta?`<small>${p.meta}</small>`:'';
  b.innerHTML=`${thumbnail}${projectGlyphs[p.kind]}<span class="project-info"><h3>${p.title}</h3><p>${p.detail}</p>${meta}</span>`;
- b.onclick=()=>p.player==='music'?window.ASTRALE_MUSIC.open():p.player==='technical'?openTechnicalCase():window.ASTRALE_REEL.open({src:p.src,title:p.title+' / '+p.detail});
+ b.onclick=()=>p.player==='music'?window.ASTRALE_MUSIC.open({album:p.album}):p.player==='technical'?openTechnicalCase():window.ASTRALE_REEL.open({src:p.src,title:p.title+' / '+p.detail});
  return b;
 }
 function renderProjects(filter=currentWorkFilter) {
@@ -395,7 +396,7 @@ document.querySelectorAll('[data-media-video]').forEach(button=>button.addEventL
  window.ASTRALE_REEL.open({src:button.dataset.mediaVideo,title:button.dataset.mediaTitle});
 }));
 document.querySelectorAll('[data-media-music]').forEach(button=>button.addEventListener('click',()=>{
- window.ASTRALE_MUSIC.open();
+ window.ASTRALE_MUSIC.open({album:button.dataset.mediaAlbum});
 }));
 
 window.addEventListener('hashchange',()=>{

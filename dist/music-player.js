@@ -17,17 +17,42 @@
   const volume = document.getElementById('musicVolume');
   const message = document.getElementById('musicMessage');
   const trackList = document.getElementById('musicTrackList');
+  const playerTitle = document.getElementById('musicPlayerTitle');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const tracks = [
-    ['Frisson', 'audio/music/1-frisson.mp3'],
-    ['Chroma', 'audio/music/2-chroma.mp3'],
-    ['Quantum', 'audio/music/3-quantum.mp3'],
-    ['Data Hive', 'audio/music/4-data-hive.mp3'],
-    ['Oxygen', 'audio/music/5-oxygen.mp3'],
-    ['Aero', 'audio/music/6-aero.mp3'],
-    ['Cryo', 'audio/music/7-cryo.mp3'],
-    ['Neon', 'audio/music/8-neon.mp3']
-  ];
+  const albums = {
+    astrale: {
+      title: 'ASTRALE.',
+      label: 'Astrale tracks',
+      tracks: [
+        ['Frisson', 'audio/music/1-frisson.mp3'],
+        ['Chroma', 'audio/music/2-chroma.mp3'],
+        ['Quantum', 'audio/music/3-quantum.mp3'],
+        ['Data Hive', 'audio/music/4-data-hive.mp3'],
+        ['Oxygen', 'audio/music/5-oxygen.mp3'],
+        ['Aero', 'audio/music/6-aero.mp3'],
+        ['Cryo', 'audio/music/7-cryo.mp3'],
+        ['Neon', 'audio/music/8-neon.mp3']
+      ]
+    },
+    deadline: {
+      title: 'DEADLINE DELIVERY',
+      label: 'Deadline Delivery original soundtrack',
+      tracks: [
+        ['Full Throttle', 'audio/music/deadline-delivery/01-full-throttle.mp3'],
+        ['First Day On The Job', 'audio/music/deadline-delivery/02-first-day-on-the-job.mp3'],
+        ['High Priority', 'audio/music/deadline-delivery/03-high-priority.mp3'],
+        ['Speedin', 'audio/music/deadline-delivery/04-speedin.mp3'],
+        ['Surfin', 'audio/music/deadline-delivery/05-surfin.mp3'],
+        ['Time for Business', 'audio/music/deadline-delivery/06-time-for-business.mp3'],
+        ['Postal', 'audio/music/deadline-delivery/07-postal.mp3'],
+        ['Abyss', 'audio/music/deadline-delivery/08-abyss.mp3'],
+        ['Banana Turbo', 'audio/music/deadline-delivery/09-banana-turbo.mp3'],
+        ['Boostin', 'audio/music/deadline-delivery/10-boostin.mp3'],
+        ['Courier', 'audio/music/deadline-delivery/11-courier.mp3'],
+        ['Drive', 'audio/music/deadline-delivery/12-drive.mp3']
+      ]
+    }
+  };
   const wait = duration => new Promise(resolve => setTimeout(resolve, duration));
   const clock = value => Math.floor((value || 0) / 60) + ':' + String(Math.floor((value || 0) % 60)).padStart(2, '0');
   const icon = body => '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + body + '</svg>';
@@ -40,6 +65,8 @@
     muted: icon('<path d="M11 5 6 9H3v6h3l5 4zM16 9l6 6m0-6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/>')
   };
   let current = 0;
+  let activeAlbum = albums.astrale;
+  let tracks = activeAlbum.tracks;
   let opening = false;
   let audioContext;
   let analyser;
@@ -219,7 +246,19 @@
       button.onclick = () => setTrack(index);
       fragment.append(button);
     });
-    trackList.append(fragment);
+    trackList.replaceChildren(fragment);
+  }
+
+  function selectAlbum(key) {
+    const nextAlbum = albums[key] || albums.astrale;
+    if (nextAlbum === activeAlbum) return;
+    requestPlayback(false);
+    activeAlbum = nextAlbum;
+    tracks = activeAlbum.tracks;
+    current = 0;
+    playerTitle.textContent = activeAlbum.title;
+    trackList.setAttribute('aria-label', activeAlbum.label);
+    buildTrackList();
   }
 
   function toggle() { requestPlayback(!wantsPlaying); }
@@ -252,10 +291,11 @@
   });
 
   window.ASTRALE_MUSIC = {
-    async open() {
+    async open(options = {}) {
       if (opening || dialog.open) return;
       opening = true;
       const revision = ++openingRevision;
+      selectAlbum(options.album);
       ensureAudioGraph();
       setTrack(current, false);
       window.ASTRALE_PLAY_SOUND?.('videoClick');
@@ -274,6 +314,8 @@
   };
 
   buildTrackList();
+  playerTitle.textContent = activeAlbum.title;
+  trackList.setAttribute('aria-label', activeAlbum.label);
   play.innerHTML = icons.play;
   previous.innerHTML = icons.previous;
   next.innerHTML = icons.next;
